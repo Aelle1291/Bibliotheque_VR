@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scène d'animation</title>
+    <script src="https://aframe.io/releases/1.8.0/aframe.min.js"></script>
+</head>
+<body>
+
+
+        <a-scene keyboard-shortcuts="" screenshot="" xr-mode-ui="" device-orientation-permission-ui="">
+                <a-asset>
+                    <audio id="audio1" src=""></audio>
+    </a-asset>
+            <a-entity position="-12.596 -0.005 -0.853"
+            animation="
+            property:position;
+            to:14.648 -0.005 -0.853;
+            dur: 6000;
+            dir:alternate;
+            loop:true;
+            easing: easeInOutCubic;
+            ">
+    <a-box position="-0.974 1.229 -2.982" color="#4CC3D9" material="color: #3350f2" scale="2.5 1 1.9999755995272395">
+    </a-box>
+    <a-box position="-1 0.5 -3" color="#4CC3D9" scale="4 0.5 1.9999755995272395">
+    </a-box>
+    <a-box position="0.031 0.322 -4.147" color="#4CC3D9" scale="0.3 0.3 0.3" material="color: #004080" geometry="primitive: cylinder" rotation="90 0 0">
+    </a-box>
+    <a-box position="-2.02 0.322 -4.147" color="#4CC3D9" scale="0.3 0.3 0.3" material="color: #004080" geometry="primitive: cylinder" rotation="90 0 0">
+    </a-box>
+    <a-box position="0.031 0.322 -1.849" color="#4CC3D9" scale="0.3 0.3 0.3" material="color: #004080" geometry="primitive: cylinder" rotation="90 0 0">
+    </a-box>
+    <a-box position="-2.031 0.322 -1.849" color="#4CC3D9" scale="0.3 0.3 0.3" material="color: #004080" geometry="primitive: cylinder" rotation="90 0 0">
+    </a-box>
+            </a-entity>
+      
+      
+      <a-plane position="0 0 -4" rotation="-90 0 0" width="4" height="4" color="#7BC8A4" material="color: #808080" scale="8 1 1"></a-plane>
+      <a-sky color="#ECECEC"></a-sky>
+    </a-scene>
+</body>
+</html>
