@@ -3,25 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Scène d'animation</title>
+    <title>Scène d'animation voitures</title>
     <script src="https://aframe.io/releases/1.8.0/aframe.min.js"></script>
 </head>
 <body>
 
 
-        <a-scene keyboard-shortcuts="" screenshot="" xr-mode-ui="" device-orientation-permission-ui="">
+<a-scene keyboard-shortcuts="" screenshot="" xr-mode-ui="" device-orientation-permission-ui="">
                 <a-asset>
-                    <audio id="audio1" src=""></audio>
+                    <audio id="audio1" src="musique_comedie.mp3"></audio>
+                    <audio id="audio2" src="musique_drum.mp3"></audio>
+                    <audio id="audio3" src="musique_guitare.mp3"></audio>
+                    <audio id="audio4" src="musique_podcast.mp3"></audio>
     </a-asset>
-            <a-entity position="-12.596 -0.005 -0.853"
-            animation="
-            property:position;
-            to:14.648 -0.005 -0.853;
-            dur: 6000;
-            dir:alternate;
-            loop:true;
-            easing: easeInOutCubic;
-            ">
+
+    <!--La voiture bleue-->
+            <a-entity sound="src: #audio1; autoplay: true" position="14.1369411402302116 -0.005 0.784" animation="
+            dir: alternate; 
+            dur: 6000; 
+            easing: easeInOutCubic; 
+            loop: true; 
+            property: position; 
+            to: -12.648 -0.005 0.784">
     <a-box position="-0.974 1.229 -2.982" color="#4CC3D9" material="color: #3350f2" scale="2.5 1 1.9999755995272395">
     </a-box>
     <a-box position="-1 0.5 -3" color="#4CC3D9" scale="4 0.5 1.9999755995272395">
@@ -35,9 +38,80 @@
     <a-box position="-2.031 0.322 -1.849" color="#4CC3D9" scale="0.3 0.3 0.3" material="color: #004080" geometry="primitive: cylinder" rotation="90 0 0">
     </a-box>
             </a-entity>
+
+
+            <!--La voiture rouge-->
+            <a-entity position="-12.108533304175765 -0.005 4.854" animation="dir: alternate; dur: 7000; easing: easeInOutCubic; loop: true; property: position; to: 14.648 -0.005 4.854">
+    <a-box position="-0.974 1.229 -2.982" color="#4CC3D9" material="color: #008000" scale="2.5 1 1.9999755995272395">
+    </a-box>
+    <a-box position="-1 0.5 -3" color="#4CC3D9" scale="4 0.5 1.9999755995272395" material="color: #80ff80">
+    </a-box>
+    <a-box position="0.031 0.322 -4.147" color="#4CC3D9" scale="0.3 0.3 0.3" material="color: #008000" geometry="primitive: cylinder" rotation="90 0 0">
+    </a-box>
+    <a-box position="-2.02 0.322 -4.147" color="#4CC3D9" scale="0.3 0.3 0.3" material="color: #008000" geometry="primitive: cylinder" rotation="90 0 0">
+    </a-box>
+    <a-box position="0.031 0.322 -1.849" color="#4CC3D9" scale="0.3 0.3 0.3" material="color: #008000" geometry="primitive: cylinder" rotation="90 0 0">
+    </a-box>
+    <a-box position="-2.031 0.322 -1.849" color="#4CC3D9" scale="0.3 0.3 0.3" material="color: #008000" geometry="primitive: cylinder" rotation="90 0 0">
+    </a-box>
+            </a-entity>
+
+            <!--La voiture verte-->
+            <a-entity position="14.715590162066249 -0.005 -3.067" animation="dir: alternate; dur: 4500; easing: easeInOutCubic; loop: true; property: position; to: -12.919 -0.005 -3.067">
+    <a-box position="-0.974 1.229 -2.982" color="#4CC3D9" material="color: #ff0000" scale="2.5 1 1.9999755995272395">
+    </a-box>
+    <a-box position="-1 0.5 -3" color="#4CC3D9" scale="4 0.5 1.9999755995272395" material="color: #ff8080">
+    </a-box>
+    <a-box position="0.031 0.322 -4.147" color="#4CC3D9" scale="0.3 0.3 0.3" material="color: #800000" geometry="primitive: cylinder" rotation="90 0 0">
+    </a-box>
+    <a-box position="-2.02 0.322 -4.147" color="#4CC3D9" scale="0.3 0.3 0.3" material="color: #800000" geometry="primitive: cylinder" rotation="90 0 0">
+    </a-box>
+    <a-box position="0.031 0.322 -1.849" color="#4CC3D9" scale="0.3 0.3 0.3" material="color: #800000" geometry="primitive: cylinder" rotation="90 0 0">
+    </a-box>
+    <a-box position="-2.031 0.322 -1.849" color="#4CC3D9" scale="0.3 0.3 0.3" material="color: #800000" geometry="primitive: cylinder" rotation="90 0 0">
+    </a-box>
+            </a-entity>
+            
+            <!--La voiture jaune-->
+            <a-entity position="-12.804 -0.005 -7.1" animation="dir: alternate; dur: 8000; easing: easeInOutCubic; loop: true; property: position; to: 14.919 -0.005 -7.1">
+    <a-box position="-0.974 1.229 -2.982" color="#4CC3D9" material="color: #ff8040" scale="2.5 1 1.9999755995272395">
+    </a-box>
+    <a-box position="-1 0.5 -3" color="#4CC3D9" scale="4 0.5 1.9999755995272395" material="color: #ffff00">
+    </a-box>
+    <a-box position="0.031 0.322 -4.147" color="#4CC3D9" scale="0.3 0.3 0.3" material="color: #804000" geometry="primitive: cylinder" rotation="90 0 0">
+    </a-box>
+    <a-box position="-2.02 0.322 -4.147" color="#4CC3D9" scale="0.3 0.3 0.3" material="color: #804000" geometry="primitive: cylinder" rotation="90 0 0">
+    </a-box>
+    <a-box position="0.031 0.322 -1.849" color="#4CC3D9" scale="0.3 0.3 0.3" material="color: #804000" geometry="primitive: cylinder" rotation="90 0 0">
+    </a-box>
+    <a-box position="-2.031 0.322 -1.849" color="#4CC3D9" scale="0.3 0.3 0.3" material="color: #804000" geometry="primitive: cylinder" rotation="90 0 0">
+    </a-box>
+            </a-entity>
       
+            <a-plane position="-0.097 0 -4" rotation="-90 0 0" width="4" height="4" color="#7BC8A4" material="color: #808080" scale="8 4 1"></a-plane>
+      <a-entity position="0 -0.695 0">
+        
+      <a-plane position="14.273 0.708 -4.242" rotation="-90 0 0" width="4" height="4" color="#7BC8A4" material="color: #ffffff" scale="1 0.05 1"></a-plane>
+      <a-plane position="7.802 0.708 -4.242" rotation="-90 0 0" width="4" height="4" color="#7BC8A4" material="color: #ffffff" scale="1 0.05 1"></a-plane>
+      <a-plane position="0.552 0.708 -4.242" rotation="-90 0 0" width="4" height="4" color="#7BC8A4" material="color: #ffffff" scale="1 0.05 1"></a-plane>
+      <a-plane position="-5.712 0.708 -4.242" rotation="-90 0 0" width="4" height="4" color="#7BC8A4" material="color: #ffffff" scale="1 0.05 1"></a-plane>
+      <a-plane position="-10.958 0.708 -4.242" rotation="-90 0 0" width="4" height="4" color="#7BC8A4" material="color: #ffffff" scale="1 0.05 1"></a-plane>
+      </a-entity><a-entity position="-1.046 -0.695 4.265">
+        
+      <a-plane position="14.273 0.708 -4.242" rotation="-90 0 0" width="4" height="4" color="#7BC8A4" material="color: #ffffff" scale="1 0.05 1"></a-plane>
+      <a-plane position="7.802 0.708 -4.242" rotation="-90 0 0" width="4" height="4" color="#7BC8A4" material="color: #ffffff" scale="1 0.05 1"></a-plane>
+      <a-plane position="0.552 0.708 -4.242" rotation="-90 0 0" width="4" height="4" color="#7BC8A4" material="color: #ffffff" scale="1 0.05 1"></a-plane>
+      <a-plane position="-5.712 0.708 -4.242" rotation="-90 0 0" width="4" height="4" color="#7BC8A4" material="color: #ffffff" scale="1 0.05 1"></a-plane>
+      <a-plane position="-10.958 0.708 -4.242" rotation="-90 0 0" width="4" height="4" color="#7BC8A4" material="color: #ffffff" scale="1 0.05 1"></a-plane>
+      </a-entity><a-entity position="-1.046 -0.695 -4.062">
+        
+      <a-plane position="14.273 0.708 -4.242" rotation="-90 0 0" width="4" height="4" color="#7BC8A4" material="color: #ffffff" scale="1 0.05 1"></a-plane>
+      <a-plane position="7.802 0.708 -4.242" rotation="-90 0 0" width="4" height="4" color="#7BC8A4" material="color: #ffffff" scale="1 0.05 1"></a-plane>
+      <a-plane position="0.552 0.708 -4.242" rotation="-90 0 0" width="4" height="4" color="#7BC8A4" material="color: #ffffff" scale="1 0.05 1"></a-plane>
+      <a-plane position="-5.712 0.708 -4.242" rotation="-90 0 0" width="4" height="4" color="#7BC8A4" material="color: #ffffff" scale="1 0.05 1"></a-plane>
+      <a-plane position="-10.958 0.708 -4.242" rotation="-90 0 0" width="4" height="4" color="#7BC8A4" material="color: #ffffff" scale="1 0.05 1"></a-plane>
+      </a-entity>
       
-      <a-plane position="0 0 -4" rotation="-90 0 0" width="4" height="4" color="#7BC8A4" material="color: #808080" scale="8 1 1"></a-plane>
       <a-sky color="#ECECEC"></a-sky>
     </a-scene>
 </body>
