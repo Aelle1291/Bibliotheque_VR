@@ -10,15 +10,21 @@
 
 
 <a-scene keyboard-shortcuts="" screenshot="" xr-mode-ui="" device-orientation-permission-ui="">
-                <a-asset>
-                    <audio id="audio1" src="musique_comedie.mp3"></audio>
+                <a-assets>
+                    <audio id="audio1" src="./musique_comedie.mp3"></audio>
                     <audio id="audio2" src="musique_drum.mp3"></audio>
                     <audio id="audio3" src="musique_guitare.mp3"></audio>
                     <audio id="audio4" src="musique_podcast.mp3"></audio>
-    </a-asset>
+                    <audio id="klaxon" src="klaxon.mp3"></audio>
+    </a-assets>
 
     <!--La voiture bleue-->
-            <a-entity sound="src: #audio1; autoplay: true" position="14.1369411402302116 -0.005 0.784" animation="
+            <a-entity sound="
+            src: #klaxon; 
+            autoplay: true;
+            loop: true;
+            " 
+            position="14.1369411402302116 -0.005 0.784" animation="
             dir: alternate; 
             dur: 6000; 
             easing: easeInOutCubic; 
@@ -43,7 +49,7 @@
             <!--La voiture rouge-->
             <a-entity position="-12.108533304175765 -0.005 4.854" animation="dir: alternate; dur: 7000; easing: easeInOutCubic; loop: true; property: position; to: 14.648 -0.005 4.854">
     <a-box position="-0.974 1.229 -2.982" color="#4CC3D9" material="color: #008000" scale="2.5 1 1.9999755995272395">
-    </a-box>
+    </a-box>,
     <a-box position="-1 0.5 -3" color="#4CC3D9" scale="4 0.5 1.9999755995272395" material="color: #80ff80">
     </a-box>
     <a-box position="0.031 0.322 -4.147" color="#4CC3D9" scale="0.3 0.3 0.3" material="color: #008000" geometry="primitive: cylinder" rotation="90 0 0">
