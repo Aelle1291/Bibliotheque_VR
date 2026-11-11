@@ -17,18 +17,22 @@
         <audio id="klaxon" src="klaxon.mp3" preload="auto"></audio>
         <img id="ciel" src="fond_nuit.jpg" />
         <a-asset-item id="cone" src="Safety cone.glb"></a-asset-item>
-        <a-asset-item id="barriere" src="RoadBlock.glb"></a-asset-item>
       </a-assets>
+
+      <a-camera>
+        <!--mettre le curseur (avec le point) et le temps nécessaire pour que
+        quelque chose se passe (ici 600 milisecondes)-->
+        <a-entity
+          id="curseur"
+          cursor="fuse:true; fuseTimeout:600;"
+          position="0 0 -1"
+          geometry="primitive: sphere; radius:0.01"
+          material="color: black; shader: flat; opacity:0.5"
+        ></a-entity>
+      </a-camera>
 
       <!--un cone-->
       <a-entity gltf-model="#cone" position="9.507 0.412 0"></a-entity>
-
-      <!--une barrière-->
-      <a-entity
-        gltf-model="#barriere"
-        position="0.573 0.373 -4.22"
-        rotation="0 89.15223292235609 0"
-      ></a-entity>
 
       <!--La voiture bleue-->
       <a-entity
@@ -46,6 +50,7 @@
             loop: true; 
             property: position; 
             to: -12.648 -0.005 0.784"
+        class="voiture"
       >
         <a-box
           position="-0.974 1.229 -2.982"
@@ -131,6 +136,7 @@
       <a-entity
         position="-12.108533304175765 -0.005 4.854"
         animation="dir: alternate; dur: 7000; easing: easeInOutCubic; loop: true; property: position; to: 14.648 -0.005 4.854"
+        class="voiture"
       >
         <a-box
           position="-0.974 1.229 -2.982"
@@ -218,6 +224,7 @@
       <a-entity
         position="14.715590162066249 -0.005 -3.067"
         animation="dir: alternate; dur: 4500; easing: easeInOutCubic; loop: true; property: position; to: -12.919 -0.005 -3.067"
+        class="voiture"
       >
         <a-box
           position="-0.974 1.229 -2.982"
@@ -304,6 +311,7 @@
       <a-entity
         position="-12.804 -0.005 -7.1"
         animation="dir: alternate; dur: 8000; easing: easeInOutCubic; loop: true; property: position; to: 14.919 -0.005 -7.1"
+        class="voiture"
       >
         <a-box
           position="-0.974 1.229 -2.982"
@@ -623,6 +631,20 @@
       </a-entity>
 
       <a-sky src="#ciel"></a-sky>
+
+      <script>
+        document.querySelectorAll(".voiture").forEach(function (voiture) {
+          let enPause = false;
+          voiture.addEventListener("click", function () {
+            if (enPause) {
+              voiture.components.animation.resumeAnimation();
+            } else {
+              voiture.components.animation.pauseAnimation();
+            }
+            enPause = !enPause;
+          });
+        });
+      </script>
     </a-scene>
   </body>
 </html>
