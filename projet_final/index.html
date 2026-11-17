@@ -1,19 +1,28 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Scène finale</title>
     <script src="https://aframe.io/releases/1.8.0/aframe.min.js"></script>
-</head>
-<body>
+  </head>
+  <body>
+    <a-scene
+      keyboard-shortcuts=""
+      screenshot=""
+      xr-mode-ui=""
+      device-orientation-permission-ui=""
+    >
+      <a-assets>
+        <audio id="klaxon" src="klaxon.mp3" preload="auto"></audio>
+        <img id="ciel" src="fond_nuit.jpg" />
+        <a-asset-item
+          id="bibliotheque"
+          src="assets/library/scene.gltf"
+        ></a-asset-item>
+      </a-assets>
 
-
-<a-scene keyboard-shortcuts="" screenshot="" xr-mode-ui="" device-orientation-permission-ui="">
-                <a-assets>
-                    <audio id="klaxon" src="klaxon.mp3" preload="auto"></audio>
-                    <img id="ciel" src="fond_nuit.jpg">
-                    <a-asset-item id="cone" src="Safety cone.glb"></a-asset-item>
-    </a-assets>
-
-</a-scene>
+      <a-entity gltf-model="#bibliotheque" position="0 -1 0"></a-entity>
+    </a-scene>
+  </body>
+</html>
