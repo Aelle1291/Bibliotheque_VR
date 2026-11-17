@@ -14,6 +14,7 @@
       device-orientation-permission-ui=""
     >
       <a-assets>
+        <img id="ciel" src="assets/campagne.jpg" />
         <a-asset-item
           id="bibliotheque"
           src="assets/library/scene.gltf"
@@ -44,8 +45,34 @@
           id="plante5"
           src="assets/potted_plant-2/scene.gltf"
         ></a-asset-item>
+
+        <a-asset-item
+          id="livres"
+          src="assets/medieval_book_stack/scene.gltf"
+        ></a-asset-item>
+
+        <a-asset-item
+          id="bureau"
+          src="assets/old_desk_scene/scene.gltf"
+        ></a-asset-item>
+
+        <a-asset-item
+          id="chaise"
+          src="assets/old_chair/scene.gltf"
+        ></a-asset-item>
+
+        <a-asset-item
+          id="secretaire"
+          src="assets/wooden_writing_desk_with_props/scene.gltf"
+        ></a-asset-item>
+
+        <a-asset-item
+          id="canape"
+          src="assets/old_sofa_low-poly/scene.gltf"
+        ></a-asset-item>
       </a-assets>
 
+      <a-sky src="#ciel"></a-sky>
       <a-entity gltf-model="#bibliotheque" position="0 -1 0"></a-entity>
       <a-entity
         gltf-model="#plante1"
@@ -79,6 +106,38 @@
         position="-1.17 1.236 1.416"
         rotation="0 -17.074142294898532 0"
         scale="0.01 0.01 0.01"
+      ></a-entity>
+
+      <a-entity
+        gltf-model="#livres"
+        position="-0.41 1.289 -1.608"
+        scale="0.002 0.002 0.002"
+      ></a-entity>
+
+      <a-entity
+        gltf-model="#bureau"
+        position="-0.575 1.346 -0.483"
+        scale="0.25 0.25 0.25"
+      ></a-entity>
+
+      <a-entity
+        gltf-model="#chaise"
+        position="-0.563 1.4 -0.2"
+        rotation="0 91.15758520531398 0"
+        scale="0.3 0.4 0.3"
+      ></a-entity>
+
+      <a-entity
+        gltf-model="#secretaire"
+        position="0.059 1.236 1.627"
+        rotation="0 -150.0576465447626 0"
+        scale="0.3 0.3 0.3"
+      ></a-entity>
+
+      <a-entity
+        gltf-model="#canape"
+        position="-0.559 1.144 -1.384"
+        scale="0.7 0.7 0.7"
       ></a-entity>
     </a-scene>
   </body>
