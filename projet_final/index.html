@@ -5,6 +5,69 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Scène finale</title>
     <script src="https://aframe.io/releases/1.8.0/aframe.min.js"></script>
+    <script>
+      // Le cycle jour-nuit
+      AFRAME.registerComponent("day-night", {
+        schema: { duration: { default: 60 } }, // durée d'un jour complet, en secondes
+
+        init() {
+          this.sun = document.querySelector("#soleil");
+          this.ambient = document.querySelector("#ambiante");
+          this.sky = document.querySelector("#ciel-sky");
+          this.lamp = document.querySelector("#lampe");
+
+          this.nightSky = new THREE.Color("#0b0b2a");
+          this.daySky = new THREE.Color("#ffffff");
+          this.nightSun = new THREE.Color("#ff8844");
+          this.daySun = new THREE.Color("#fff4e0");
+          this.tmp = new THREE.Color();
+        },
+
+        tick(time) {
+          const t = ((time / 1000) % this.data.duration) / this.data.duration;
+          const angle = t * Math.PI * 2;
+          const height = Math.sin(angle); // -1 (minuit) → 1 (midi)
+
+          // 0 = nuit, 1 = plein jour
+          const day = THREE.MathUtils.smoothstep(height, -0.2, 0.4);
+
+          // La position du soleil
+          this.sun.object3D.position.set(Math.cos(angle) * 10, height * 10, 3);
+
+          const sunLight = this.sun.getObject3D("light");
+          const ambLight = this.ambient.getObject3D("light");
+          if (!sunLight || !ambLight) return;
+
+          sunLight.intensity = day * 1.2;
+          sunLight.color.copy(this.nightSun).lerp(this.daySun, day);
+          ambLight.intensity = 0.15 + day * 0.6;
+
+          // La lampe s'allume quand il fait nuit
+          const lampLight = this.lamp.getObject3D("light");
+          if (lampLight) lampLight.intensity = (1 - day) * 1;
+
+          const mesh = this.sky.getObject3D("mesh");
+          if (mesh) {
+            mesh.material.color.copy(
+              this.tmp.copy(this.nightSky).lerp(this.daySky, day),
+            );
+          }
+        },
+      });
+
+      // allumer le feu quand on le regarde
+      AFRAME.registerComponent("allume-feu", {
+        init() {
+          this.fire = document.querySelector("#feu-anim");
+          this.fireLight = document.querySelector("#lumiere-feu");
+          this.el.addEventListener("click", () => {
+            const on = !this.fire.getAttribute("visible"); // regarder à nouveau pour éteindre
+            this.fire.setAttribute("visible", on);
+            this.fireLight.setAttribute("light", "intensity", on ? 1.5 : 0);
+          });
+        },
+      });
+    </script>
   </head>
   <body>
     <a-scene
@@ -12,6 +75,7 @@
       screenshot=""
       xr-mode-ui=""
       device-orientation-permission-ui=""
+      day-night="duration: 60"
     >
       <a-assets>
         <img id="ciel" src="assets/campagne.jpg" />
@@ -26,21 +90,25 @@
           src="assets/potted_house_plants/scene.gltf"
         ></a-asset-item>
 
+        <!--plante dans le pot gris-->
         <a-asset-item
           id="plante2"
           src="assets/potted_plant/scene.gltf"
         ></a-asset-item>
 
+        <!--plante dans le pot brun-->
         <a-asset-item
           id="plante3"
           src="assets/potted_plant_01/scene.gltf"
         ></a-asset-item>
 
+        <!--plante dans le pot blanc-->
         <a-asset-item
           id="plante4"
           src="assets/zz_plant_in_ceramic_pot__crafted_by_jerovdl/scene.gltf"
         ></a-asset-item>
 
+        <!--grande plante-->
         <a-asset-item
           id="plante5"
           src="assets/potted_plant-2/scene.gltf"
@@ -70,10 +138,37 @@
           id="canape"
           src="assets/old_sofa_low-poly/scene.gltf"
         ></a-asset-item>
+
+        <a-asset-item
+          id="cheminee"
+          src="assets/fireplace_low-poly/scene.gltf"
+        ></a-asset-item>
+
+        <a-asset-item
+          id="feu"
+          src="assets/animated_fire/scene.gltf"
+        ></a-asset-item>
       </a-assets>
 
-      <a-sky src="#ciel"></a-sky>
+      <a-sky id="ciel-sky" src="#ciel"></a-sky>
+
+      <!--lumière ambiante-->
+      <a-entity
+        id="ambiante"
+        light="type: hemisphere; color: #ffffff; groundColor: #665544; intensity: 0.7"
+      ></a-entity>
+
+      <!--lumière du soleil-->
+      <a-entity
+        id="soleil"
+        light="type: directional; intensity: 1.2"
+        position="0 10 3"
+      ></a-entity>
+
+      <!--pièce bibliothèque-->
       <a-entity gltf-model="#bibliotheque" position="0 -1 0"></a-entity>
+
+      <!--ligne de plantes-->
       <a-entity
         gltf-model="#plante1"
         position="-1.892 1.3 0.813"
@@ -81,12 +176,14 @@
         scale="0.02 0.02 0.02"
       ></a-entity>
 
+      <!--plante qui se trouve dans le coin derrière la ligne de plantes (pot gris)-->
       <a-entity
         gltf-model="#plante2"
         position="-2.246 1.174 0.966"
         rotation="0 67.4371324868979 0"
       ></a-entity>
 
+      <!--plante qui se trouve à gauche dans le pot brun-->
       <a-entity
         gltf-model="#plante3"
         position="1.11 1.174 0.575"
@@ -94,6 +191,7 @@
         scale="0.5 0.5 0.5"
       ></a-entity>
 
+      <!--plante qui se trouve à gauche dans le pot blanc-->
       <a-entity
         gltf-model="#plante4"
         position="0.989 1.174 0.994"
@@ -101,6 +199,7 @@
         scale="0.6 0.6 0.6"
       ></a-entity>
 
+      <!--grande plante devant la fenêtre-->
       <a-entity
         gltf-model="#plante5"
         position="-1.17 1.236 1.416"
@@ -108,25 +207,37 @@
         scale="0.01 0.01 0.01"
       ></a-entity>
 
+      <!--pile de livres sur le canapé-->
       <a-entity
         gltf-model="#livres"
         position="-0.41 1.289 -1.608"
         scale="0.002 0.002 0.002"
       ></a-entity>
 
-      <a-entity
-        gltf-model="#bureau"
-        position="-0.575 1.346 -0.483"
-        scale="0.25 0.25 0.25"
-      ></a-entity>
+      <!--ensemble bureau, fauteuil et lumière de la lampe-->
+      <a-entity>
+        <!--bureau du centre de la pièce-->
+        <a-entity
+          gltf-model="#bureau"
+          position="-0.575 1.346 -0.483"
+          scale="0.25 0.25 0.25"
+        ></a-entity>
+        <!--lumière de la lampe-->
+        <a-entity
+          id="lampe"
+          light="type: point; intensity: 0; color: #ffcc88"
+          position="-0.575 2 -0.483"
+        ></a-entity>
+        <!--fauteuil placé devant le bureau du centre de la pièce-->
+        <a-entity
+          gltf-model="#chaise"
+          position="-0.563 1.4 -0.2"
+          rotation="0 91.15758520531398 0"
+          scale="0.3 0.4 0.3"
+        ></a-entity>
+      </a-entity>
 
-      <a-entity
-        gltf-model="#chaise"
-        position="-0.563 1.4 -0.2"
-        rotation="0 91.15758520531398 0"
-        scale="0.3 0.4 0.3"
-      ></a-entity>
-
+      <!--ensemble petit bureau et chaise devant la fenêtre-->
       <a-entity
         gltf-model="#secretaire"
         position="0.059 1.236 1.627"
@@ -134,11 +245,53 @@
         scale="0.3 0.3 0.3"
       ></a-entity>
 
+      <!--ensemble de trois canapé/fauteuils-->
       <a-entity
         gltf-model="#canape"
         position="-0.559 1.144 -1.384"
         scale="0.7 0.7 0.7"
       ></a-entity>
+
+      <!--ensemble cheminée, feu et lumière du feu-->
+      <a-entity>
+        <!--cheminée vide-->
+        <a-entity
+          class="cliquable"
+          allume-feu
+          gltf-model="#cheminee"
+          position="1.068 1.144 -0.472"
+          rotation="0 -90.06896539456541 0"
+          scale="0.75 0.8 0.7"
+        ></a-entity>
+        <!--feu qui apparait quand on l'allume (click)-->
+        <a-entity
+          id="feu-anim"
+          gltf-model="#feu"
+          visible="false"
+          position="1.042 1.2 -0.456"
+          rotation="0 -90.47003585115698 0"
+          scale="0.3 0.3 0.3"
+        ></a-entity>
+        <!--lumière du feu-->
+        <a-entity
+          id="lumiere-feu"
+          light="type: point; color: #ff7722; intensity: 0; distance: 6"
+          position="0.9 1.5 -0.472"
+        ></a-entity>
+      </a-entity>
+
+      <a-camera>
+        <!--mettre le curseur (avec le point) et le temps nécessaire pour que
+        quelque chose se passe (ici 2000 milisecondes)-->
+        <a-entity
+          id="curseur"
+          cursor="fuse:true; fuseTimeout:2000;"
+          raycaster="objects: .cliquable"
+          position="0 0 -1"
+          geometry="primitive: sphere; radius:0.01"
+          material="color: black; shader: flat; opacity:0.5"
+        ></a-entity>
+      </a-camera>
     </a-scene>
   </body>
 </html>
