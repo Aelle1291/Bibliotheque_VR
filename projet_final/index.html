@@ -8,7 +8,7 @@
     <script>
       // Le cycle jour-nuit
       AFRAME.registerComponent("day-night", {
-        schema: { duration: { default: 60 } }, // durée d'un jour complet, en secondes
+        schema: { duration: { default: 600 } }, // durée d'un jour complet, en secondes
 
         init() {
           this.sun = document.querySelector("#soleil");
@@ -63,7 +63,7 @@
           this.el.addEventListener("click", () => {
             const on = !this.fire.getAttribute("visible"); // regarder à nouveau pour éteindre
             this.fire.setAttribute("visible", on);
-            this.fireLight.setAttribute("light", "intensity", on ? 1.5 : 0);
+            this.fireLight.setAttribute("visible", on);
           });
         },
       });
@@ -166,7 +166,11 @@
       ></a-entity>
 
       <!--pièce bibliothèque-->
-      <a-entity gltf-model="#bibliotheque" position="0 -1 0"></a-entity>
+      <a-entity
+        gltf-model="#bibliotheque"
+        position="0 -1 0"
+        shadow="receive: true; cast: false"
+      ></a-entity>
 
       <!--ligne de plantes-->
       <a-entity
@@ -221,12 +225,14 @@
           gltf-model="#bureau"
           position="-0.575 1.346 -0.483"
           scale="0.25 0.25 0.25"
+          shadow="cast: true"
         ></a-entity>
         <!--lumière de la lampe-->
         <a-entity
           id="lampe"
-          light="type: point; intensity: 0; color: #ffcc88"
-          position="-0.575 2 -0.483"
+          light="type: spot; intensity: 0; color: #ffcc88; decay: 0.5 angle: 90; penumbra: 1; castShadow: true;"
+          position="-0.448 1.542 -0.517"
+          rotation="-64.51504773173069 125.93612336975494 159.28226704636884"
         ></a-entity>
         <!--fauteuil placé devant le bureau du centre de la pièce-->
         <a-entity
@@ -234,16 +240,25 @@
           position="-0.563 1.4 -0.2"
           rotation="0 91.15758520531398 0"
           scale="0.3 0.4 0.3"
+          shadow="cast: true"
         ></a-entity>
       </a-entity>
 
-      <!--ensemble petit bureau et chaise devant la fenêtre-->
-      <a-entity
-        gltf-model="#secretaire"
-        position="0.059 1.236 1.627"
-        rotation="0 -150.0576465447626 0"
-        scale="0.3 0.3 0.3"
-      ></a-entity>
+      <!--ensemble petit bureau et chaise devant la fenêtre avec la lumière de la bougie-->
+      <a-entity>
+        <a-entity
+          gltf-model="#secretaire"
+          position="0.059 1.236 1.627"
+          rotation="0 -150.0576465447626 0"
+          scale="0.3 0.3 0.3"
+        ></a-entity>
+        <a-entity
+          id="bougie"
+          light="color: #ffaa55; decay: 1; intensity: 0.2; type: point"
+          position="0.123 1.543 1.598"
+          animation="property: light.intensity; from: 0.7; to: 1; dir: alternate; dur: 900; loop: true; easing: easeInOutSine"
+        ></a-entity>
+      </a-entity>
 
       <!--ensemble de trois canapé/fauteuils-->
       <a-entity
@@ -277,15 +292,18 @@
           id="lumiere-feu"
           light="type: point; color: #ff7722; intensity: 0; distance: 6"
           position="0.9 1.5 -0.472"
+          visible="false"
+          animation="property: light.intensity; from: 1; to: 2; dir: alternate; dur: 1800; loop: true; easing: easeInOutSine"
+          animation__2="property: light.distance; from: 5; to: 7; dir: alternate; dur: 1100; loop: true; easing: easeInOutSine"
         ></a-entity>
       </a-entity>
 
       <a-camera>
         <!--mettre le curseur (avec le point) et le temps nécessaire pour que
-        quelque chose se passe (ici 2000 milisecondes)-->
+        quelque chose se passe (ici 800 milisecondes)-->
         <a-entity
           id="curseur"
-          cursor="fuse:true; fuseTimeout:2000;"
+          cursor="fuse:true; fuseTimeout:800;"
           raycaster="objects: .cliquable"
           position="0 0 -1"
           geometry="primitive: sphere; radius:0.01"
