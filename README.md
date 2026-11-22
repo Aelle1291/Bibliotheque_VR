@@ -7,9 +7,23 @@ On est dans une petite bibliothèque à l'ancienne. On peut la visiter, profiter
 - Ce projet a été mené sur VS Code (en HTML et Javascript) avec A-frame.
 - Les modèles gltf viennent de Sketchfab.com (voir ressources). 
 ## Ressources
-### Images
-#### Eléments de décors
-
+### Eléments de décors
+#### Scène
+- "library" (https://skfb.ly/pAux6) by Pasha is licensed under Creative Commons Attribution (http://creativecommons.org/licenses/by/4.0/).
+#### Plantes
+- "Potted House Plants" (https://skfb.ly/opQN8) by FacultyManBruce is licensed under Creative Commons Attribution (http://creativecommons.org/licenses/by/4.0/).
+- https://skfb.ly/pG68x
+- "Potted plant" (https://skfb.ly/ovORy) by Second Studio is licensed under Creative Commons Attribution (http://creativecommons.org/licenses/by/4.0/).
+- https://skfb.ly/pO6Lq
+- "potted_plant-2" (https://skfb.ly/6rZJz) by attben is licensed under Creative Commons Attribution (http://creativecommons.org/licenses/by/4.0/).
+#### Meubles
+- "Medieval Book Stack" (https://skfb.ly/onGnX) by GetDeadEntertainment is licensed under Creative Commons Attribution (http://creativecommons.org/licenses/by/4.0/).
+- "Old desk Scene" (https://skfb.ly/6AxFq) by Loïc is licensed under Creative Commons Attribution (http://creativecommons.org/licenses/by/4.0/).
+- "Wooden writing desk with props" (https://skfb.ly/oMYou) by shuvalov.di is licensed under Creative Commons Attribution-ShareAlike (http://creativecommons.org/licenses/by-sa/4.0/).
+- "Old Chair" (https://skfb.ly/6T6VF) by A18K is licensed under Creative Commons Attribution (http://creativecommons.org/licenses/by/4.0/).
+- "Old Sofa Low-poly" (https://skfb.ly/oAWUG) by MaX3Dd is licensed under Creative Commons Attribution (http://creativecommons.org/licenses/by/4.0/).
+- "Fireplace Low-poly" (https://skfb.ly/oForR) by MaX3Dd is licensed under Creative Commons Attribution (http://creativecommons.org/licenses/by/4.0/).
+- "Animated fire" (https://skfb.ly/6AXQL) by Yannick Deharo is licensed under Creative Commons Attribution (http://creativecommons.org/licenses/by/4.0/).
 ### Sons
 
 ## Contexte de développement
