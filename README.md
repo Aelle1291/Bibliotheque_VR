@@ -12,9 +12,9 @@ On est dans une petite bibliothèque à l'ancienne. On peut la visiter, profiter
 - "library" (https://skfb.ly/pAux6) by Pasha is licensed under Creative Commons Attribution (http://creativecommons.org/licenses/by/4.0/).
 #### Plantes
 - "Potted House Plants" (https://skfb.ly/opQN8) by FacultyManBruce is licensed under Creative Commons Attribution (http://creativecommons.org/licenses/by/4.0/).
-- https://skfb.ly/pG68x
+- "Potted Plant 01" (https://skfb.ly/pG68x) by Console Art Cybernetic is licensed under Free Standard
 - "Potted plant" (https://skfb.ly/ovORy) by Second Studio is licensed under Creative Commons Attribution (http://creativecommons.org/licenses/by/4.0/).
-- https://skfb.ly/pO6Lq
+- "ZZ Plant in Ceramic Pot | Crafted by jerovdl" (https://skfb.ly/pO6Lq) by Jerovdl is licensed under Creative Commons Attribution (http://creativecommons.org/licenses/by/4.0/).
 - "potted_plant-2" (https://skfb.ly/6rZJz) by attben is licensed under Creative Commons Attribution (http://creativecommons.org/licenses/by/4.0/).
 #### Meubles
 - "Medieval Book Stack" (https://skfb.ly/onGnX) by GetDeadEntertainment is licensed under Creative Commons Attribution (http://creativecommons.org/licenses/by/4.0/).
