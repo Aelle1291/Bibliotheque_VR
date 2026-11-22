@@ -24,6 +24,9 @@ On est dans une petite bibliothèque à l'ancienne. On peut la visiter, profiter
 - "Old Sofa Low-poly" (https://skfb.ly/oAWUG) by MaX3Dd is licensed under Creative Commons Attribution (http://creativecommons.org/licenses/by/4.0/).
 - "Fireplace Low-poly" (https://skfb.ly/oForR) by MaX3Dd is licensed under Creative Commons Attribution (http://creativecommons.org/licenses/by/4.0/).
 - "Animated fire" (https://skfb.ly/6AXQL) by Yannick Deharo is licensed under Creative Commons Attribution (http://creativecommons.org/licenses/by/4.0/).
+
+#### image
+- https://www.magnific.com/fr/photos-gratuite/art-paysage-rural-champ-herbe-heure-ete-campagne_10111162.htm
 ### Sons
 
 ## Contexte de développement
