@@ -6,7 +6,7 @@
     <title>Scène finale</title>
     <script src="https://aframe.io/releases/1.8.0/aframe.min.js"></script>
     <script>
-      // Le cycle jour-nuit
+      // cycle jour-nuit
       AFRAME.registerComponent("day-night", {
         schema: { duration: { default: 600 } }, // durée d'un jour complet, en secondes
 
@@ -31,7 +31,7 @@
           // 0 = nuit, 1 = plein jour
           const day = THREE.MathUtils.smoothstep(height, -0.2, 0.4);
 
-          // La position du soleil
+          // position du soleil
           this.sun.object3D.position.set(Math.cos(angle) * 10, height * 10, 3);
 
           const sunLight = this.sun.getObject3D("light");
@@ -42,7 +42,7 @@
           sunLight.color.copy(this.nightSun).lerp(this.daySun, day);
           ambLight.intensity = 0.15 + day * 0.6;
 
-          // La lampe s'allume quand il fait nuit
+          // lampe s'allume quand il fait nuit
           const lampLight = this.lamp.getObject3D("light");
           if (lampLight) lampLight.intensity = (1 - day) * 1;
 
