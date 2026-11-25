@@ -64,6 +64,10 @@
             const on = !this.fire.getAttribute("visible"); // regarder à nouveau pour éteindre
             this.fire.setAttribute("visible", on);
             this.fireLight.setAttribute("visible", on);
+
+            const snd = this.fire.components.sound;
+            if (on) snd.playSound();
+            else snd.stopSound();
           });
         },
       });
@@ -80,7 +84,11 @@
       <a-assets>
         <img id="ciel" src="assets/campagne.jpg" />
 
-        <audio id="fire" src="sounds/fire.wav" preload="auto"></audio>
+        <!--son du feu quand il est allumé-->
+        <audio id="fire" src="./sounds/fire.wav" preload="auto"></audio>
+
+        <!--son de fond-->
+        <audio id="ambiance" src="./sounds/ambiance.wav" preload="auto"></audio>
 
         <a-asset-item
           id="bibliotheque"
@@ -166,6 +174,10 @@
         id="soleil"
         light="type: directional; intensity: 1.2"
         position="0 10 3"
+      ></a-entity>
+
+      <a-entity
+        sound="src: #ambiance; loop: true; autoplay: true; volume: 0.5; positional: false"
       ></a-entity>
 
       <!--pièce bibliothèque-->
@@ -289,6 +301,7 @@
           position="1.042 1.2 -0.456"
           rotation="0 -90.47003585115698 0"
           scale="0.3 0.3 0.3"
+          sound="src: #fire; loop: true; autoplay: false; volume: 2; positional: false"
         ></a-entity>
         <!--lumière du feu-->
         <a-entity
