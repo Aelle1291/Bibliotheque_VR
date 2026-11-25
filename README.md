@@ -7,13 +7,13 @@
 On est dans une petite bibliothèque à l'ancienne. On peut la visiter, profiter des plantes, regarder les rayonnages, observer le paysage par la fenêtre... Le temps passe et le jour laisse place à la nuit. Il est possible d'allumer la cheminée.
 
 ## Illustrations
-<img width="852" height="396" alt="image" src="https://github.com/user-attachments/assets/9275d835-ab72-42d7-aea3-31c9fbb597b8" />
-<img width="797" height="371" alt="image" src="https://github.com/user-attachments/assets/3f63faf1-d591-48bd-8b7b-cda3031e6f89" />
+<img width="426" height="198" alt="image" src="https://github.com/user-attachments/assets/9275d835-ab72-42d7-aea3-31c9fbb597b8" />
+<img width="398,5" height="185,5" alt="image" src="https://github.com/user-attachments/assets/3f63faf1-d591-48bd-8b7b-cda3031e6f89" />
 
-<img width="563" height="408" alt="image" src="https://github.com/user-attachments/assets/5a148e9d-4849-41dc-99b2-6c19620b2049" />
-<img width="410" height="362" alt="image" src="https://github.com/user-attachments/assets/b3bb1163-2848-4161-b6ef-8ae5ecf7d6d7" />
+<img width="281,5" height="204" alt="image" src="https://github.com/user-attachments/assets/5a148e9d-4849-41dc-99b2-6c19620b2049" />
+<img width="205" height="181" alt="image" src="https://github.com/user-attachments/assets/b3bb1163-2848-4161-b6ef-8ae5ecf7d6d7" />
 
-<img width="443" height="401" alt="image" src="https://github.com/user-attachments/assets/941aafa7-fcec-4c98-af24-e72fbbc288c3" />
+<img width="221,5" height="200,5" alt="image" src="https://github.com/user-attachments/assets/941aafa7-fcec-4c98-af24-e72fbbc288c3" />
 
 
 
