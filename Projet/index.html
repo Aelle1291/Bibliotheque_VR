@@ -314,16 +314,16 @@
         ></a-entity>
       </a-entity>
 
-      <a-camera>
+      <a-camera wasd-controls="acceleration: 10">
         <!--mettre le curseur (avec le point) et le temps nécessaire pour que
         quelque chose se passe (ici 800 milisecondes)-->
         <a-entity
           id="curseur"
-          cursor="fuse:true; fuseTimeout:800;"
+          cursor="fuse: true; fuseTimeout: 800"
           raycaster="objects: .cliquable"
           position="0 0 -1"
-          geometry="primitive: sphere; radius:0.01"
-          material="color: black; shader: flat; opacity:0.5"
+          geometry="primitive: sphere; radius: 0.01"
+          material="opacity: 0.5; shader: flat; color: black"
         ></a-entity>
       </a-camera>
     </a-scene>
