@@ -24,6 +24,7 @@ On est dans une petite bibliothèque à l'ancienne. On peut la visiter, profiter
 
 - Ce projet a été mené sur VS Code (en HTML et Javascript) avec A-frame.
 - Les modèles gltf viennent de Sketchfab.com (voir ressources).
+- Les sons viennent de freesound.org (voir ressources).
 
 ## Ressources
 
