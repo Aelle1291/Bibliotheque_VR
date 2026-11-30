@@ -30,7 +30,7 @@ On est dans une petite bibliothèque à l'ancienne. On peut la visiter, profiter
 ### -Éléments de décors
 
 #### Scène
-
+Ce modèle a été légèrement modifié par moi-même.
 - "library" (https://skfb.ly/pAux6) by Pasha is licensed under Creative Commons Attribution (http://creativecommons.org/licenses/by/4.0/).
 
 #### Plantes
