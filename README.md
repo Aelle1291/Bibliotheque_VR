@@ -27,7 +27,7 @@ On est dans une petite bibliothèque à l'ancienne. On peut la visiter, profiter
 
 ## Ressources
 
-### -Éléments de décors
+### Éléments de décors
 
 #### Scène
 Ce modèle a été légèrement modifié par moi-même.
